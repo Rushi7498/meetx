@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import CopyInviteButton from "@/components/copy-invite-button";
 import GuestJoinForm from "@/components/guest-join-form";
+import LiveMeeting from "@/components/live-meeting";
 
 type MeetingDetails = {
   id: string;
@@ -97,9 +98,13 @@ export default async function MeetingPage({ params }: { params: Promise<{ roomId
           {isHost && <CopyInviteButton roomCode={meeting.room_code} />}
           <Link className="secondary-btn" href="/">Back to dashboard</Link>
         </div>
-        <p className="meeting-notice">Room access and participant capacity are connected. Live camera, microphone and screen sharing are the next development stage.</p>
       </section>
-      <footer className="meeting-footer">MeetX · Secure room prototype</footer>
+      {meeting.status === "open" ? (
+        <LiveMeeting roomCode={meeting.room_code} displayName={isHost ? "MeetX Host" : displayName} />
+      ) : (
+        <section className="meeting-card"><p className="meeting-copy">This meeting has been closed by the host.</p></section>
+      )}
+      <footer className="meeting-footer">MeetX · Live meeting prototype</footer>
     </main>
   );
 }
