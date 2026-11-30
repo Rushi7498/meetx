@@ -3,6 +3,17 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import CopyInviteButton from "@/components/copy-invite-button";
 
+type MeetingDetails = {
+  id: string;
+  room_code: string;
+  host_id: string;
+  title: string;
+  status: "open" | "closed";
+  max_participants: number;
+  created_at: string;
+  participant_count: number;
+};
+
 export default async function MeetingPage({ params }: { params: Promise<{ roomId: string }> }) {
   const { roomId } = await params;
   const roomCode = roomId.toUpperCase();
@@ -36,9 +47,10 @@ export default async function MeetingPage({ params }: { params: Promise<{ roomId
     );
   }
 
-  const { data: meeting, error: detailsError } = await supabase
+  const { data: meetingResult, error: detailsError } = await supabase
     .rpc("get_meeting_details", { p_room_code: roomCode })
     .single();
+  const meeting = meetingResult as MeetingDetails | null;
 
   if (detailsError || !meeting) {
     return (
