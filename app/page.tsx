@@ -31,6 +31,9 @@ export default function Home() {
               <option value="25">25 participants</option>
               <option value="50">50 participants</option>
               <option value="100">100 participants</option>
+              <option value="250">250 participants</option>
+              <option value="500">500 participants</option>
+              <option value="1000">1000 participants</option>
             </select>
             <button type="submit" className="primary-btn" disabled={isCreating}>
               <span className="btn-icon">＋</span><span><strong>{isCreating ? "Creating room…" : "Create meeting"}</strong><small>Start a protected meeting room</small></span>
