@@ -19,7 +19,6 @@ footer{display:flex;justify-content:space-between;padding:20px 0 32px;color:#657
 .meeting-card{max-width:650px;margin:9vh auto 0;text-align:center;padding:45px 30px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.035)}.meeting-symbol{font-size:34px;color:#a99dff;margin-bottom:22px}.meeting-card .eyebrow{justify-content:center}.meeting-card h1{font:800 clamp(30px,5vw,43px)/1.15 Manrope,sans-serif;letter-spacing:-1.8px;margin:17px 0}
 .meeting-copy{color:var(--muted);line-height:1.7;font-size:14px}.meeting-notes{margin:28px 0;text-align:left;display:grid;gap:10px}.meeting-notes div{padding:14px;border:1px solid var(--line);border-radius:12px}.meeting-notes strong,.meeting-notes span{display:block}.meeting-notes strong{font-size:13px}.meeting-notes span{font-size:12px;color:var(--muted);margin-top:5px}.back-btn{display:inline-flex;margin:auto}.meeting-footer{text-align:center;color:#65738d;font-size:11px;margin:40px 0}
 @media(max-width:700px){.shell{padding:0 18px}.hero{padding:65px 0 50px}.hero h1{letter-spacing:-2.5px}.action-grid,.feature-row{grid-template-columns:1fr}.bottom-panel{align-items:flex-start;flex-direction:column}.nav-right{font-size:0}.avatar{font-size:13px}footer{gap:12px;flex-direction:column}.meeting-card{margin-top:5vh;padding:32px 18px}}
-
 /* Authentication */
 .nav-link{font-size:13px;color:#c5cde0;padding:9px 12px;border-radius:9px;border:1px solid var(--line)}
 .nav-signup{font-size:13px;color:#fff;padding:9px 13px;border-radius:9px;background:#6859e4}
@@ -48,7 +47,6 @@ footer{display:flex;justify-content:space-between;padding:20px 0 32px;color:#657
 .account-actions{display:flex;gap:12px;flex-wrap:wrap}
 .account-actions a,.account-actions button{border:1px solid var(--line);border-radius:10px;padding:11px 15px;background:#252e49;color:white;cursor:pointer}
 @media(max-width:700px){.auth-card{padding:26px 20px}.nav-right{font-size:0}.nav-link,.nav-signup{font-size:12px}.account-shell{padding:0 16px}}
-
 /* Meeting database and room creation */
 .create-form{display:grid;gap:10px;border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(255,255,255,.025)}
 .form-label{font-size:11px;color:var(--muted)}
@@ -69,7 +67,6 @@ footer{display:flex;justify-content:space-between;padding:20px 0 32px;color:#657
 .invite-actions .copy-btn,.secondary-btn{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:#252e49;color:white;cursor:pointer;font-size:13px}
 .meeting-notice{margin:22px 0 0;padding:13px;border-radius:10px;background:rgba(132,115,255,.08);color:#b6bfd2;font-size:12px;line-height:1.6}
 @media(max-width:700px){.room-info{grid-template-columns:1fr}.room-code-box strong{font-size:23px}.create-form{padding:14px}}
-
 /* Guest join by display name — no account required */
 .guest-card{max-width:560px}
 .guest-join-form{display:grid;gap:12px;margin:22px auto 0;width:100%;max-width:380px;text-align:left}
@@ -77,3 +74,20 @@ footer{display:flex;justify-content:space-between;padding:20px 0 32px;color:#657
 .guest-join-form input{width:100%;border:1px solid var(--line);border-radius:9px;padding:13px 14px;background:#111a30;color:white;outline:none}
 .guest-join-form input:focus{border-color:#8f82ff;box-shadow:0 0 0 3px rgba(143,130,255,.12)}
 .guest-join-form .primary-btn{width:100%;justify-content:center}
+/* Live Jitsi meeting prototype */
+.live-meeting-section{margin:28px auto 0;max-width:1000px;border:1px solid var(--line);border-radius:20px;padding:22px;background:rgba(255,255,255,.035)}
+.live-meeting-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:16px}
+.live-meeting-heading .eyebrow{margin:0 0 7px}
+.live-meeting-heading h2{font:800 24px Manrope,sans-serif;margin:0 0 7px}
+.live-meeting-copy,.live-meeting-disclaimer{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+.live-status{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid var(--line);border-radius:20px;padding:8px 10px;font-size:11px;color:#cbd2e2}
+.live-status i{width:7px;height:7px;border-radius:50%;background:#f0bb62}
+.live-status.ready i{background:#48d6a0}
+.live-status.error i{background:#ff7788}
+.jitsi-frame-wrap{position:relative;width:100%;height:min(68vh,680px);min-height:440px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#080d19}
+.jitsi-frame{width:100%;height:100%;min-height:440px}
+.jitsi-frame iframe{width:100%!important;height:100%!important;border:0!important}
+.jitsi-loading{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,13,25,.92);color:#cbd2e2;font-size:13px;pointer-events:none}
+.live-meeting-error{padding:12px 14px;margin:0 0 14px;border:1px solid rgba(255,120,136,.25);border-radius:10px;background:rgba(255,100,120,.08);color:#ffabb7;font-size:12px;line-height:1.5}
+.live-meeting-disclaimer{margin-top:12px}
+@media(max-width:700px){.live-meeting-section{padding:14px;margin-top:18px}.live-meeting-heading{flex-direction:column}.jitsi-frame-wrap{height:65vh;min-height:420px}.jitsi-frame{min-height:420px}}
