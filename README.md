@@ -10,11 +10,11 @@ Browser-based meeting and webinar platform prototype.
 - Authenticated room creation with a cryptographically random 12-character room code
 - Join by room code or invite URL
 - Host membership created automatically
-- Participant capacity enforcement (2–100)
+- Participant capacity enforcement (2–1,000)
 - Row Level Security on exposed database tables
 
 ## Important: live media is not connected yet
-MeetX currently creates and manages protected meeting rooms and participant membership. It does **not** yet transmit live audio/video or screen sharing. WebRTC media, host moderation, recording and large-scale load testing are future stages. Do not promise production video meetings or 1,000 concurrent participants until those systems are deployed and tested.
+MeetX currently creates and manages protected meeting rooms and participant membership. It does **not** yet transmit live audio/video or screen sharing. The 1,000 setting is a database room-capacity limit, not a verified simultaneous live audio/video capacity. WebRTC media, host moderation, recording and large-scale load testing are future stages. Do not promise production video meetings or 1,000 concurrent media participants until those systems are deployed and load-tested.
 
 ## Run locally
 ```bash
@@ -46,6 +46,7 @@ Migrations are in `supabase/migrations`:
 - `20261130000100_create_profiles.sql` — user profiles and signup trigger
 - `20261130000200_create_meetings_and_rooms.sql` — meetings, participants, RLS and room operations
 - `20261130000300_secure_room_rpc_functions.sql` — privileged room functions in the non-exposed `private` schema with authenticated-only wrappers
+- `20261130000400_increase_meeting_capacity_to_1000.sql` — raises the database constraint to 1,000 participants
 
 The `public.profiles`, `public.meetings` and `public.meeting_participants` tables have RLS enabled. Room lookup and join operations verify `auth.uid()`; room capacity is checked while locking the meeting row to prevent concurrent over-capacity joins.
 
