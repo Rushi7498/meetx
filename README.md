@@ -13,10 +13,21 @@ Browser-based meeting and webinar platform prototype.
 - Join by room code or invite URL
 - Host membership created automatically
 - Participant capacity enforcement (2–1,000)
+- Embedded Jitsi Meet live audio/video prototype using the public `meet.jit.si` service
+- Browser permission flow for camera/microphone and Jitsi toolbar for screen sharing
 - Row Level Security on exposed database tables
 
-## Important: live media is not connected yet
-MeetX currently creates and manages protected meeting rooms and participant membership. It does **not** yet transmit live audio/video or screen sharing. The 1,000 setting is a database room-capacity limit, not a verified simultaneous live audio/video capacity. WebRTC media, host moderation, recording and large-scale load testing are future stages. Do not promise production video meetings or 1,000 concurrent media participants until those systems are deployed and load-tested.
+## Live media prototype limitations
+The meeting room now embeds Jitsi Meet through its External API. It uses a room name derived from the MeetX room code and passes the participant display name to Jitsi. Camera, microphone, chat, raise hand and screen sharing controls are provided by the Jitsi toolbar.
+
+This first integration is for functional testing only:
+- The public Jitsi service controls media quality, availability, rate limits and participant capacity.
+- The MeetX database's 1,000 participant limit is **not** a verified 1,000-person live media capacity.
+- The current guest token protects entry to the MeetX page, but the public Jitsi room itself is not yet protected by a MeetX-issued Jitsi JWT. Anyone who knows the Jitsi room name may be able to access it.
+- Host moderation, server-enforced speaker roles, webinar audience mode, recording, and production-scale load testing are not implemented yet.
+- Do not use this prototype for confidential meetings or promise production video meetings until authentication, moderation and infrastructure are hardened.
+
+Next stages: secure Jitsi room access with JWT/token authentication, implement host moderation and webinar roles, then evaluate a self-hosted Jitsi deployment and load-test expected concurrency.
 
 ## Run locally
 ```bash
@@ -39,7 +50,7 @@ Never put a Supabase secret/service-role key in browser code or commit it to the
 - `/login` — host email/password login
 - `/auth/callback` — PKCE email confirmation callback
 - `/account` — authenticated host account page
-- `/meeting/[roomId]` — host room or guest name-entry / participant room
+- `/meeting/[roomId]` — host or guest meeting room with embedded Jitsi
 
 Only the host needs a MeetX account. Guests enter their display name after opening a meeting invite. Guest access is checked using a random room-specific token stored as an HTTP-only cookie and a hash in the database. Room capacity is checked while locking the meeting row to prevent concurrent over-capacity joins.
 
