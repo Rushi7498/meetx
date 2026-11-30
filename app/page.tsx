@@ -18,10 +18,11 @@ export default function Home() {
       <section className="hero">
         <div className="eyebrow"><span className="live-dot" /> MEET. SHARE. CONNECT.</div>
         <h1>Make every meeting<br /><span>feel closer.</span></h1>
-        <p className="hero-copy">Create a secure room, invite your team with a private code, and manage meeting access from your MeetX account.</p>
+        <p className="hero-copy">Hosts create secure rooms with a MeetX account. Guests join with just their name—no account or email needed.</p>
         <div className="action-grid">
           <form className="create-form" action={createAction}>
             <label className="form-label" htmlFor="meeting-title">Create a new meeting</label>
+            <p className="join-hint">Host account and login required.</p>
             <input id="meeting-title" name="title" placeholder="Meeting title (e.g. Team catch-up)" minLength={3} maxLength={80} required />
             <label className="form-label" htmlFor="meeting-limit">Maximum participants</label>
             <select id="meeting-limit" name="maxParticipants" defaultValue="10">
@@ -42,18 +43,18 @@ export default function Home() {
           </form>
           <form className="join-form" action={joinAction}>
             <label htmlFor="room">Join a meeting</label>
-            <p className="join-hint">Enter a 12-character room code or paste an invite link.</p>
+            <p className="join-hint">No account needed. Enter a room code or invite link, then your name.</p>
             <div className="join-row">
               <input id="room" name="roomCode" placeholder="e.g. A1B2C3D4E5F6" maxLength={300} required />
-              <button type="submit" className="join-btn" disabled={isJoining}>{isJoining ? "Joining…" : "Join"} <span>→</span></button>
+              <button type="submit" className="join-btn" disabled={isJoining}>{isJoining ? "Continue…" : "Continue"} <span>→</span></button>
             </div>
             {joinState.error && <p className="meeting-error" role="alert">{joinState.error}</p>}
           </form>
         </div>
       </section>
       <section className="feature-row">
-        <article className="feature-card"><div className="feature-icon purple">▣</div><h3>Host-led rooms</h3><p>Each room has a registered host and a participant limit selected at creation.</p></article>
-        <article className="feature-card"><div className="feature-icon blue">◉</div><h3>Protected access</h3><p>Only signed-in MeetX accounts can create or join meeting rooms.</p></article>
+        <article className="feature-card"><div className="feature-icon purple">▣</div><h3>Host-led rooms</h3><p>Only the host needs a MeetX account to create and manage a room.</p></article>
+        <article className="feature-card"><div className="feature-icon blue">◉</div><h3>Guest access</h3><p>Participants enter their display name. No registration or email required.</p></article>
         <article className="feature-card"><div className="feature-icon green">↗</div><h3>Share one code</h3><p>Invite participants using a private room code or meeting link.</p></article>
       </section>
       <section className="bottom-panel">
