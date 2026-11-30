@@ -5,16 +5,11 @@ export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-
-  if (!url || !key) {
-    throw new Error("Missing Supabase environment variables. Configure them in Vercel before opening MeetX.");
-  }
+  if (!url || !key) throw new Error("Missing Supabase environment variables. Configure them in Vercel before opening MeetX.");
 
   const supabase = createServerClient(url, key, {
     cookies: {
-      getAll() {
-        return request.cookies.getAll();
-      },
+      getAll() { return request.cookies.getAll(); },
       setAll(cookiesToSet, headers) {
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
         response = NextResponse.next({ request });
@@ -25,15 +20,11 @@ export async function updateSession(request: NextRequest) {
   });
 
   const { data } = await supabase.auth.getClaims();
-  const claims = data?.claims;
-  const isProtected = request.nextUrl.pathname.startsWith("/meeting") || request.nextUrl.pathname === "/account";
-
-  if (isProtected && !claims) {
+  if (request.nextUrl.pathname === "/account" && !data?.claims) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/login";
     redirectUrl.searchParams.set("next", request.nextUrl.pathname);
     return NextResponse.redirect(redirectUrl);
   }
-
   return response;
 }
