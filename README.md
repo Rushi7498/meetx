@@ -3,20 +3,18 @@
 Browser-based meeting and webinar platform prototype.
 
 ## Current MVP
-- Next.js App Router + TypeScript
-- Landing dashboard
-- Create meeting room route
-- Join meeting by room code
-- Host-controlled speaker UX placeholder
+- Next.js 16 App Router + TypeScript
+- Supabase email/password authentication with cookie-based SSR sessions
+- Email confirmation callback and protected account page
+- Supabase Postgres meeting and participant tables
+- Authenticated room creation with a cryptographically random 12-character room code
+- Join by room code or invite URL
+- Host membership created automatically
+- Participant capacity enforcement (2–100)
+- Row Level Security on exposed database tables
 
-## Planned integrations
-- Jitsi self-hosted deployment for WebRTC media
-- Secure moderator authentication/JWT
-- Supabase Auth and Postgres
-- Host-enforced camera/microphone speaker limits
-
-## Important
-The current meeting route is a UI prototype only. It does not yet transmit live audio/video. A public Jitsi test domain is not a production substitute. Production media hosting and load testing are required before promising 1,000 concurrent participants.
+## Important: live media is not connected yet
+MeetX currently creates and manages protected meeting rooms and participant membership. It does **not** yet transmit live audio/video or screen sharing. WebRTC media, host moderation, recording and large-scale load testing are future stages. Do not promise production video meetings or 1,000 concurrent participants until those systems are deployed and tested.
 
 ## Run locally
 ```bash
@@ -24,30 +22,40 @@ npm install
 npm run dev
 ```
 
-## Supabase Authentication
-
-The app uses Supabase Auth with cookie-based SSR sessions via `@supabase/ssr`.
-
-Required environment variables (set in Vercel and in local `.env.local`):
+## Supabase environment variables
+Set these in Vercel and in local `.env.local`:
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
 
-Authentication routes:
-- `/signup` — email/password registration (email confirmation is enabled by Supabase Auth settings)
+Never put a Supabase secret/service-role key in browser code or commit it to the repository.
+
+## Routes
+- `/` — create a meeting or join by code/invite link
+- `/signup` — email/password registration
 - `/login` — email/password login
 - `/auth/callback` — PKCE email confirmation callback
 - `/account` — authenticated account page
-- `/meeting/[roomId]` — protected meeting route
+- `/meeting/[roomId]` — protected room route (the route parameter is the 12-character room code)
 
-The `public.profiles` table is protected by RLS. Each signed-up user receives a profile row through a database trigger; users can read their own profile and update only their own display name.
+All `/meeting/*` routes require a signed-in MeetX account. Joining validates the room status and participant limit in the database. Existing members can re-enter a room; closed or full rooms reject new members.
 
-### Supabase Auth URL configuration
+## Database
+Migrations are in `supabase/migrations`:
+- `20261130000100_create_profiles.sql` — user profiles and signup trigger
+- `20261130000200_create_meetings_and_rooms.sql` — meetings, participants, RLS and room operations
+- `20261130000300_secure_room_rpc_functions.sql` — privileged room functions in the non-exposed `private` schema with authenticated-only wrappers
 
+The `public.profiles`, `public.meetings` and `public.meeting_participants` tables have RLS enabled. Room lookup and join operations verify `auth.uid()`; room capacity is checked while locking the meeting row to prevent concurrent over-capacity joins.
+
+## Supabase Auth URL configuration
 In Supabase Dashboard → Authentication → URL Configuration:
-- Set **Site URL** to your production MeetX domain, e.g. `https://meetx-phoenix-tech.vercel.app`.
-- Add Redirect URLs for `https://meetx-phoenix-tech.vercel.app/auth/callback`, `https://meetx-beryl.vercel.app/auth/callback`, `https://meetx-git-main-phoenix-tech.vercel.app/auth/callback`, and local development `http://localhost:3000/auth/callback`.
-- If using another Vercel domain, add its exact callback URL too.
+- Site URL: `https://meetx-phoenix-tech.vercel.app`
+- Redirect URLs:
+  - `https://meetx-phoenix-tech.vercel.app/auth/callback`
+  - `https://meetx-beryl.vercel.app/auth/callback`
+  - `https://meetx-git-main-phoenix-tech.vercel.app/auth/callback`
+  - `http://localhost:3000/auth/callback`
 
-Email confirmation links must be able to redirect to `/auth/callback`. Do not put a Supabase secret/service-role key in the browser or repository.
+Add any additional production or preview callback URL before using it.
