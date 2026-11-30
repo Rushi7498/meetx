@@ -4,10 +4,12 @@ Browser-based meeting and webinar platform prototype.
 
 ## Current MVP
 - Next.js 16 App Router + TypeScript
-- Supabase email/password authentication with cookie-based SSR sessions
-- Email confirmation callback and protected account page
+- Supabase email/password authentication for meeting hosts
+- Email confirmation callback and protected host account page
 - Supabase Postgres meeting and participant tables
-- Authenticated room creation with a cryptographically random 12-character room code
+- Authenticated host room creation with a cryptographically random 12-character room code
+- Guest participants join with a display name only; no account, email or password required
+- Guest access is maintained by a random, HTTP-only, room-scoped cookie; only a SHA-256 token hash is stored in the database
 - Join by room code or invite URL
 - Host membership created automatically
 - Participant capacity enforcement (2–1,000)
@@ -33,13 +35,13 @@ Never put a Supabase secret/service-role key in browser code or commit it to the
 
 ## Routes
 - `/` — create a meeting or join by code/invite link
-- `/signup` — email/password registration
-- `/login` — email/password login
+- `/signup` — host email/password registration
+- `/login` — host email/password login
 - `/auth/callback` — PKCE email confirmation callback
-- `/account` — authenticated account page
-- `/meeting/[roomId]` — protected room route (the route parameter is the 12-character room code)
+- `/account` — authenticated host account page
+- `/meeting/[roomId]` — host room or guest name-entry / participant room
 
-All `/meeting/*` routes require a signed-in MeetX account. Joining validates the room status and participant limit in the database. Existing members can re-enter a room; closed or full rooms reject new members.
+Only the host needs a MeetX account. Guests enter their display name after opening a meeting invite. Guest access is checked using a random room-specific token stored as an HTTP-only cookie and a hash in the database. Room capacity is checked while locking the meeting row to prevent concurrent over-capacity joins.
 
 ## Database
 Migrations are in `supabase/migrations`:
@@ -47,8 +49,9 @@ Migrations are in `supabase/migrations`:
 - `20261130000200_create_meetings_and_rooms.sql` — meetings, participants, RLS and room operations
 - `20261130000300_secure_room_rpc_functions.sql` — privileged room functions in the non-exposed `private` schema with authenticated-only wrappers
 - `20261130000400_increase_meeting_capacity_to_1000.sql` — raises the database constraint to 1,000 participants
+- `20261130000500_allow_guest_meeting_participants.sql` — enables secure account-free guest participants
 
-The `public.profiles`, `public.meetings` and `public.meeting_participants` tables have RLS enabled. Room lookup and join operations verify `auth.uid()`; room capacity is checked while locking the meeting row to prevent concurrent over-capacity joins.
+The `public.profiles`, `public.meetings` and `public.meeting_participants` tables have RLS enabled. Guest RPCs are callable without login but only return room details when presented with the matching high-entropy guest token.
 
 ## Supabase Auth URL configuration
 In Supabase Dashboard → Authentication → URL Configuration:
