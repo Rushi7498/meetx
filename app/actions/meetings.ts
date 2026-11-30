@@ -27,8 +27,8 @@ export async function createMeeting(
   if (title.length < 3 || title.length > 80) {
     return { error: "Meeting title 3 ते 80 characters दरम्यान असावे." };
   }
-  if (!Number.isInteger(maxParticipants) || maxParticipants < 2 || maxParticipants > 100) {
-    return { error: "Participants limit 2 ते 100 दरम्यान निवडा." };
+  if (!Number.isInteger(maxParticipants) || maxParticipants < 2 || maxParticipants > 1000) {
+    return { error: "Participants limit 2 ते 1000 दरम्यान निवडा." };
   }
 
   for (let attempt = 0; attempt < 3; attempt += 1) {
