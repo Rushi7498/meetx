@@ -27,7 +27,7 @@ export default function Home() {
     <main className="shell">
       <nav className="topbar">
         <a className="brand" href="/"><span className="brand-mark">M</span> meet<span className="brand-x">X</span></a>
-        <div className="nav-right"><span className="status-dot" /> Browser-based meetings <span className="avatar">R</span></div>
+        <div className="nav-right"><span className="status-dot" /> Browser-based meetings <a className="nav-link" href="/login">Log in</a><a className="nav-signup" href="/signup">Create account</a></div>
       </nav>
       <section className="hero">
         <div className="eyebrow"><span className="live-dot" /> MEET. SHARE. CONNECT.</div>
