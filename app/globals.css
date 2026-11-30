@@ -48,3 +48,24 @@ footer{display:flex;justify-content:space-between;padding:20px 0 32px;color:#657
 .account-actions{display:flex;gap:12px;flex-wrap:wrap}
 .account-actions a,.account-actions button{border:1px solid var(--line);border-radius:10px;padding:11px 15px;background:#252e49;color:white;cursor:pointer}
 @media(max-width:700px){.auth-card{padding:26px 20px}.nav-right{font-size:0}.nav-link,.nav-signup{font-size:12px}.account-shell{padding:0 16px}}
+
+/* Meeting database and room creation */
+.create-form{display:grid;gap:10px;border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(255,255,255,.025)}
+.form-label{font-size:11px;color:var(--muted)}
+.create-form input,.create-form select{width:100%;border:1px solid var(--line);border-radius:9px;padding:12px;background:#111a30;color:white;outline:none}
+.create-form input:focus,.create-form select:focus{border-color:#8f82ff;box-shadow:0 0 0 3px rgba(143,130,255,.12)}
+.create-form .primary-btn{width:100%;margin-top:5px}
+.primary-btn:disabled,.join-btn:disabled{opacity:.6;cursor:wait}
+.join-hint{font-size:12px;line-height:1.5;color:var(--muted);margin:7px 0 12px}
+.meeting-error{grid-column:1/-1;color:#ffabb7;font-size:12px;line-height:1.5;margin:5px 0 0}
+.room-card{max-width:720px}
+.room-code-box{display:grid;gap:8px;margin:26px auto 18px;padding:18px;border:1px dashed rgba(169,157,255,.5);border-radius:14px;background:rgba(132,115,255,.08);max-width:360px}
+.room-code-box span,.room-info span{font-size:10px;letter-spacing:1.4px;color:var(--muted)}
+.room-code-box strong{font:800 27px Manrope,sans-serif;letter-spacing:3px;color:#c5bbff}
+.room-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.room-info div{display:grid;gap:7px;padding:14px 10px;border:1px solid var(--line);border-radius:12px}
+.room-info strong{font-size:13px}
+.invite-actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0}
+.invite-actions .copy-btn,.secondary-btn{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:#252e49;color:white;cursor:pointer;font-size:13px}
+.meeting-notice{margin:22px 0 0;padding:13px;border-radius:10px;background:rgba(132,115,255,.08);color:#b6bfd2;font-size:12px;line-height:1.6}
+@media(max-width:700px){.room-info{grid-template-columns:1fr}.room-code-box strong{font-size:23px}.create-form{padding:14px}}
